@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Backpropagation Calculator
 
-## Getting Started
+_A simple interactive web application to demonstrate the fundamentals of backpropagation in neural networks._
 
-First, run the development server:
+**Live Demo:** https://backprop-playground.vercel.app
+
+---
+
+## Overview
+
+This project is a **university-level academic project** built for an AI & Robotics course. It's used for:
+
+- Forward propagation
+- Loss calculation
+- Backpropagation (gradient computation)
+- Weight updates using gradient descent
+
+The application allows users to manually control inputs, weights, and learning parameters, then observe how the model learns over time.
+
+> Note: This project is intentionally kept simple to focus on **engineering concepts and understanding of backpropagation**.
+
+---
+
+## Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Recharts
+
+---
+
+## Features
+
+A minimal but effective tool designed for clarity and learning:
+
+- Fully controlled input system (x1, x2, weights, bias, target, learning rate)
+- Forward pass computation using a sigmoid activation function
+- Loss calculation using Mean Squared Error (MSE)
+- Backpropagation with gradient computation
+- Real-time weight updates using gradient descent
+- Loss visualization over time using a line chart
+- Training simulation (single step and multiple steps)
+- Reset and example preloading functionality
+- Basic input validation for safer interaction
+- Error & not-found pages to catch wrong URL's or runtime errors
+
+---
+
+## Main Pages
+
+- **Home**
+  - Main calculator interface
+  - Inputs, results, and loss graph
+
+- **How to Use**
+  - Step-by-step explanation of how to interact with the app
+  - Description of inputs and controls
+
+- **Concepts**
+  - Simple explanation of:
+    - Backpropagation
+    - Forward pass
+    - Loss function
+    - Gradient descent
+
+All pages are designed to be simple, readable, and focused on understanding.
+
+---
+
+## Screenshots
+
+### Main Calculator
+
+![Main](./.github/assets/main.png)
+
+### How to Use Page
+
+![How to Use](./.github/assets/how-to-use.png)
+
+### Concepts Page
+
+![Concepts](./.github/assets/concepts.png)
+
+---
+
+## Running Locally
+
+To run this project locally, follow these steps:
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Eng-Muntadher/back-propagation-calculator.git
+
+# 2. Navigate into the project folder
+cd back-propagation-calculator
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open in browser at http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Purpose of This Project
 
-## Learn More
+This project was built to demonstrate **core AI concepts**, specifically how backpropagation works in a simplified neural network.
 
-To learn more about Next.js, take a look at the following resources:
+It is not intended to showcase advanced UI/UX or large-scale application architecture.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## My Web Development Work
 
-## Deploy on Vercel
+If you are interested in my full web development capabilities, including more complex and production-ready applications, check out my other projects like:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- MAjor Compass: https://my-major-compass.vercel.app
+- MA Vault: https://ma-vault.vercel.app/home
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+These projects better represent my experience with:
+
+- Scalable application architecture
+- Advanced UI/UX design
+- Performance optimization
+- Full-stack development
+
+---
+
+## Author
+
+Computer Engineer & Web Developer
+Muntadher Ahmed
+
+- Portfolio: https://muntadher-ahmed.vercel.app
+- GitHub: https://github.com/eng-muntadher
+- LinkedIn: https://www.linkedin.com/in/muntadher-ahmed-4577b6333
+- YouTube: https://youtube.com/@montadherahmed340
+
+---
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

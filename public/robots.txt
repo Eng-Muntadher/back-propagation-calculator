@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://backprop-playground.vercel.app/sitemap.xml

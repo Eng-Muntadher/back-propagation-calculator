@@ -1,0 +1,17 @@
+{
+  "name": "Backprop Playground",
+  "short_name": "Backprop",
+  "description": "An interactive backpropagation calculator built for an AI & Robotics course at the University of Baghdad.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F5C84A",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
