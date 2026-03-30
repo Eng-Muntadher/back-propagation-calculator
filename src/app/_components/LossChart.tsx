@@ -13,17 +13,23 @@ import {
 
 type LossChartProps = {
   lossHistory: number[];
+  useThirdInput: boolean;
   formatNumber: (n: number) => string;
 };
 
-export default function LossChart({ lossHistory, formatNumber }: LossChartProps) {
+export default function LossChart({
+  lossHistory,
+  useThirdInput,
+  formatNumber,
+}: LossChartProps) {
   return (
     <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 shadow-sm">
       <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-200">
         Loss History
       </h2>
       <p className="mb-4 text-sm text-slate-400">
-        Loss over time (each click appends a new point).
+        Loss over time (each training step appends a new point). Model: one
+        sigmoid neuron with {useThirdInput ? "three" : "two"} inputs plus bias.
       </p>
 
       {lossHistory.length === 0 ? (

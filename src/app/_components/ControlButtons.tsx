@@ -4,6 +4,8 @@ import React from "react";
 
 type ControlButtonsProps = {
   error: string | null;
+  useThirdInput: boolean;
+  onToggleThirdInput: () => void;
   onRunStep: () => void;
   onTrain10Steps: () => void;
   onReset: () => void;
@@ -12,6 +14,8 @@ type ControlButtonsProps = {
 
 export default function ControlButtons({
   error,
+  useThirdInput,
+  onToggleThirdInput,
   onRunStep,
   onTrain10Steps,
   onReset,
@@ -21,6 +25,16 @@ export default function ControlButtons({
     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       {/* --- Control Buttons Section --- */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          onClick={onToggleThirdInput}
+          className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-600 bg-slate-800/80 px-4 text-sm font-semibold text-slate-100 shadow-sm hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 cursor-pointer"
+          aria-pressed={useThirdInput}
+          title={useThirdInput ? "Third input is on" : "Third input is off"}
+        >
+          Add/remove third input
+        </button>
+
         {/* Run Step Button: Computes one step of forward/backprop */}
         <button
           type="button"

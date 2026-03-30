@@ -5,12 +5,14 @@ import type { InputsState } from "./BackpropPlayground";
 
 type InputFormProps = {
   inputs: InputsState;
+  showThirdInput: boolean;
   onInputsChange: (patch: Partial<InputsState>) => void;
   children: React.ReactNode;
 };
 
 export default function InputForm({
   inputs,
+  showThirdInput,
   onInputsChange,
   children,
 }: InputFormProps) {
@@ -42,6 +44,20 @@ export default function InputForm({
           />
         </label>
 
+        {/* Input x3 (optional third feature) */}
+        {showThirdInput ? (
+          <label className="block">
+            <div className="mb-1 text-sm font-medium text-slate-200">x3</div>
+            <input
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-amber-400"
+              type="number"
+              step="any"
+              value={inputs.x3}
+              onChange={(e) => onInputsChange({ x3: e.target.value })}
+            />
+          </label>
+        ) : null}
+
         {/* Input w1 */}
         <label className="block">
           <div className="mb-1 text-sm font-medium text-slate-200">w1</div>
@@ -65,6 +81,20 @@ export default function InputForm({
             onChange={(e) => onInputsChange({ w2: e.target.value })}
           />
         </label>
+
+        {/* Input w3 */}
+        {showThirdInput ? (
+          <label className="block">
+            <div className="mb-1 text-sm font-medium text-slate-200">w3</div>
+            <input
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none focus:border-amber-400"
+              type="number"
+              step="any"
+              value={inputs.w3}
+              onChange={(e) => onInputsChange({ w3: e.target.value })}
+            />
+          </label>
+        ) : null}
 
         {/* Input bias */}
         <label className="block">
@@ -123,6 +153,13 @@ export default function InputForm({
             <dd className="inline text-slate-100">{inputs.x2}</dd>
           </div>
 
+          {showThirdInput ? (
+            <div>
+              <dt className="inline text-slate-400">x3: </dt>
+              <dd className="inline text-slate-100">{inputs.x3}</dd>
+            </div>
+          ) : null}
+
           <div>
             <dt className="inline text-slate-400">w1: </dt>
             <dd className="inline text-slate-100">{inputs.w1}</dd>
@@ -132,6 +169,13 @@ export default function InputForm({
             <dt className="inline text-slate-400">w2: </dt>
             <dd className="inline text-slate-100">{inputs.w2}</dd>
           </div>
+
+          {showThirdInput ? (
+            <div>
+              <dt className="inline text-slate-400">w3: </dt>
+              <dd className="inline text-slate-100">{inputs.w3}</dd>
+            </div>
+          ) : null}
 
           <div>
             <dt className="inline text-slate-400">bias: </dt>

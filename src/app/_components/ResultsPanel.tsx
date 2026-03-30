@@ -5,11 +5,13 @@ import type { StepResult } from "./BackpropPlayground";
 
 type ResultsPanelProps = {
   stepResult: StepResult | null;
+  useThirdInput: boolean;
   formatNumber: (n: number) => string;
 };
 
 export default function ResultsPanel({
   stepResult,
+  useThirdInput,
   formatNumber,
 }: ResultsPanelProps) {
   return (
@@ -63,6 +65,15 @@ export default function ResultsPanel({
                 </span>
               </div>
 
+              {useThirdInput && stepResult.grads.dw3 !== undefined ? (
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-slate-400">dw3</span>
+                  <span className="font-mono text-slate-100">
+                    {formatNumber(stepResult.grads.dw3)}
+                  </span>
+                </div>
+              ) : null}
+
               {/* db */}
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-slate-400">db</span>
@@ -96,6 +107,18 @@ export default function ResultsPanel({
                   {formatNumber(stepResult.weightsAfter.w2)}
                 </span>
               </div>
+
+              {useThirdInput &&
+              stepResult.weightsBefore.w3 !== undefined &&
+              stepResult.weightsAfter.w3 !== undefined ? (
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-slate-400">w3</span>
+                  <span className="font-mono text-slate-100">
+                    {formatNumber(stepResult.weightsBefore.w3)} {" -> "}
+                    {formatNumber(stepResult.weightsAfter.w3)}
+                  </span>
+                </div>
+              ) : null}
 
               {/* bias update */}
               <div className="flex items-baseline justify-between gap-3">
